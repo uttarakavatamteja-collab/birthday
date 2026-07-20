@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Sankeerthana 🎉</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Loader -->
+    <div id="loader" class="loader-wrapper">
+        <div class="loader-content">
+            <div class="cake-container">
+                <i class="fa-solid fa-cake-candles cake-icon"></i>
+            </div>
+            <div class="sparkles-container"></div>
+            <h2 class="loader-text">Preparing Something Special<span class="dots">...</span></h2>
+        </div>
+    </div>
+
+    <!-- Background Canvas for Particles -->
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Floating Navigation -->
+    <nav class="floating-nav">
+        <ul>
+            <li><a href="#hero" class="nav-link active"><i class="fa-solid fa-house"></i></a></li>
+            <li><a href="#gallery" class="nav-link"><i class="fa-solid fa-image"></i></a></li>
+            <li><a href="#timeline" class="nav-link"><i class="fa-solid fa-clock-rotate-left"></i></a></li>
+            <li><a href="#message" class="nav-link"><i class="fa-solid fa-envelope-open-text"></i></a></li>
+            <li><a href="#interactive" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i></a></li>
+        </ul>
+    </nav>
+    
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button id="music-toggle" class="music-btn">
+            <i class="fa-solid fa-music"></i>
+        </button>
+        <div class="equalizer" id="equalizer">
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <audio id="bg-music" loop>
+            <source src="assets/music/birthday.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="aurora-bg"></div>
+            <div class="hero-content tilt-element">
+                <div class="hero-image-wrapper reveal-scale">
+                    <img src="assets/images/1.jpg" alt="Sankeerthana" class="hero-img">
+                    <div class="hero-glow"></div>
+                </div>
+                <h1 class="hero-title reveal-fade-up">
+                    <span class="greeting">Happy Birthday</span>
+                    <span class="name text-gradient">Sankeerthana</span>
+                </h1>
+                <p class="hero-subtitle" id="typing-text"></p>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-text">Scroll to explore</span>
+                <i class="fa-solid fa-chevron-down arrow-bounce"></i>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section id="gallery" class="gallery-section">
+            <h2 class="section-title reveal-fade-up">Beautiful <span class="text-gradient">Memories</span></h2>
+            <div class="masonry-gallery">
+                <!-- Assuming 5 uploaded photos -->
+                <div class="gallery-item reveal-fade-up tilt-element" data-index="0">
+                    <div class="glass-card gallery-card">
+                        <img src="assets/images/1.jpg" alt="Memory 1" loading="lazy">
+                        <div class="reflection"></div>
+                        <div class="hover-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-fade-left tilt-element" data-index="1">
+                    <div class="glass-card gallery-card">
+                        <img src="assets/images/5.jpg" alt="Memory 5 (Couple)" loading="lazy">
+                        <div class="reflection"></div>
+                        <div class="hover-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-fade-right tilt-element" data-index="2">
+                    <div class="glass-card gallery-card">
+                        <img src="assets/images/3.jpg" alt="Memory 3" loading="lazy">
+                        <div class="reflection"></div>
+                        <div class="hover-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-scale tilt-element" data-index="3">
+                    <div class="glass-card gallery-card">
+                        <img src="assets/images/4.jpg" alt="Memory 4" loading="lazy">
+                        <div class="reflection"></div>
+                        <div class="hover-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+                <div class="gallery-item reveal-blur tilt-element" data-index="4">
+                    <div class="glass-card gallery-card">
+                        <img src="assets/images/2.jpg" alt="Memory 2" loading="lazy">
+                        <div class="reflection"></div>
+                        <div class="hover-overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Memory Timeline Section -->
+        <section id="timeline" class="timeline-section">
+            <h2 class="section-title reveal-fade-up">Moments to <span class="text-gradient">Cherish</span></h2>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item left reveal-fade-left">
+                    <div class="timeline-dot"><i class="fa-solid fa-face-smile-beam"></i></div>
+                    <div class="timeline-content glass-card tilt-element">
+                        <h3>Beautiful Smile</h3>
+                        <p>Your smile brightens up every room you walk into. Never lose it!</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right reveal-fade-right">
+                    <div class="timeline-dot"><i class="fa-solid fa-camera-retro"></i></div>
+                    <div class="timeline-content glass-card tilt-element">
+                        <h3>Wonderful Moments</h3>
+                        <p>Creating amazing memories that will last a lifetime.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left reveal-fade-left">
+                    <div class="timeline-dot"><i class="fa-solid fa-champagne-glasses"></i></div>
+                    <div class="timeline-content glass-card tilt-element">
+                        <h3>Happy Memories</h3>
+                        <p>Celebrating the joyous occasions and finding happiness in the little things.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right reveal-fade-right">
+                    <div class="timeline-dot"><i class="fa-solid fa-heart"></i></div>
+                    <div class="timeline-content glass-card tilt-element">
+                        <h3>Endless Happiness</h3>
+                        <p>Wishing you joy, love, and light that never fades away.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left reveal-fade-left">
+                    <div class="timeline-dot"><i class="fa-solid fa-star"></i></div>
+                    <div class="timeline-content glass-card tilt-element">
+                        <h3>Keep Smiling</h3>
+                        <p>Because you deserve the absolute best in life.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Message Section -->
+        <section id="message" class="message-section">
+            <h2 class="section-title reveal-fade-up">A Special <span class="text-gradient">Message</span></h2>
+            <div class="glass-card message-card tilt-element reveal-scale">
+                <div class="message-content">
+                    <p class="handwriting sentence">Happy Birthday Sankeerthana!</p>
+                    <p class="handwriting sentence">May your life always be filled with happiness, success, peace, laughter and unforgettable memories.</p>
+                    <p class="handwriting sentence">Keep smiling because your smile brightens everyone's day.</p>
+                    <p class="handwriting sentence">May all your dreams come true.</p>
+                    <p class="handwriting sentence">Have an amazing year ahead!</p>
+                    <p class="handwriting sentence">Happy Birthday once again!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Section -->
+        <section id="interactive" class="interactive-section">
+            <h2 class="section-title reveal-fade-up">Magical <span class="text-gradient">Interactions</span></h2>
+            <div class="interactive-grid">
+                <button class="magic-btn glass-btn reveal-scale" id="btn-gift">
+                    <i class="fa-solid fa-gift"></i> Open Gift
+                </button>
+                <button class="magic-btn glass-btn reveal-scale" id="btn-balloons" style="transition-delay: 0.1s;">
+                    <i class="fa-solid fa-paper-plane"></i> Release Balloons
+                </button>
+                <button class="magic-btn glass-btn reveal-scale" id="btn-fireworks" style="transition-delay: 0.2s;">
+                    <i class="fa-solid fa-wand-sparkles"></i> Show Fireworks
+                </button>
+                <button class="magic-btn glass-btn reveal-scale" id="btn-candles" style="transition-delay: 0.3s;">
+                    <i class="fa-solid fa-wind"></i> Blow Candles
+                </button>
+                <button class="magic-btn glass-btn reveal-scale" id="btn-surprise" style="transition-delay: 0.4s;">
+                    <i class="fa-solid fa-heart-circle-bolt"></i> Surprise Me
+                </button>
+            </div>
+            <!-- Dynamic elements container -->
+            <div id="dynamic-elements-container"></div>
+        </section>
+
+        <!-- Final Surprise Section -->
+        <section id="final-surprise" class="final-section">
+            <div class="final-content reveal-blur">
+                <h2 class="final-title text-gradient">🎉 Happy Birthday Sankeerthana 🎉</h2>
+                <h3 class="final-subtitle">May this year bring you joy, success and beautiful memories.</h3>
+                <h4 class="final-wish glow-text">❤️ Have a Wonderful Birthday ❤️</h4>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox for Gallery -->
+    <div id="lightbox" class="lightbox">
+        <div class="lightbox-overlay"></div>
+        <button class="lightbox-close"><i class="fa-solid fa-xmark"></i></button>
+        <div class="lightbox-content-wrapper">
+            <button class="lightbox-prev"><i class="fa-solid fa-chevron-left"></i></button>
+            <img class="lightbox-content" id="lightbox-img" src="" alt="Expanded Memory">
+            <button class="lightbox-next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Canvas Confetti Library for robust fireworks/confetti without huge custom physics engine -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
